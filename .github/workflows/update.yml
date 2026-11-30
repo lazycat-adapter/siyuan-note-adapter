@@ -15,8 +15,8 @@ on:
       - package.yml
       - icon.png
   schedule:
-    # UTC. Beijing 03:37 / 09:37 / 15:37 / 21:37.
-    - cron: '37 */6 * * *'
+    # 每天北京时间 08:37 检查。
+    - cron: '37 0 * * *'
   workflow_dispatch:
     inputs:
       dry-run:
