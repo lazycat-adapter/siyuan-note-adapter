@@ -1,74 +1,112 @@
 version: 2
 source:
     kind: git
-    version: 3.8.12
-    ref: refs/tags/v3.8.12
-    revision: c901a60323f3ad22867145f16ace0cface627b5a
-    tag: v3.8.12
-fingerprint: sha256:fb40f6c0206564b688b809b97ab1fece25aebfeff52db4a8744518600ccbe03a
-status: submitted
+    version: 3.9.0
+    ref: refs/tags/v3.9.0
+    revision: b490d02338e40b2e3b48f92120b0db8f63d99c82
+    tag: v3.9.0
+fingerprint: sha256:664070ab3ff844e258d8927f27118274668504ced0f5836cbfb5fc3765083b64
+status: packaged
 images:
     - id: siyuan
-      source_ref: docker.io/b3log/siyuan:v3.8.12@sha256:a467b06866cb3f2d76efcf8595eb58bc36761e7dd3fa4893fe972674c41bb9b2
-      source_digest: sha256:a467b06866cb3f2d76efcf8595eb58bc36761e7dd3fa4893fe972674c41bb9b2
-      runtime_ref: registry.lazycat.cloud/peter/b3log/siyuan:2851f4dc23d5847e
+      source_ref: docker.io/b3log/siyuan:v3.9.0@sha256:75ceadd557aed9a3c05231618436894a9e9d50d4493ccf49516e43ca9ed37a1d
+      source_digest: sha256:75ceadd557aed9a3c05231618436894a9e9d50d4493ccf49516e43ca9ed37a1d
+      runtime_ref: registry.lazycat.cloud/peter/b3log/siyuan:094184b8acb0954f
 application:
     package: cloud.lazycat.app.siyuan
-    version: 3.8.12
-    lpk_sha256: 404dd5aedbbce04c04f63d86765d1e86e1d05dee193c171e0fc39bf79993704a
+    version: 3.9.0
+    lpk_sha256: 2af3ef33cf2e23a50d7e90dd731cec9e5cac52978c27dccaa6500e50c19b6cd0
     changelog: |-
-        Upstream 3.8.12
+        Upstream 3.9.0
         ## Upgrade notice
 
-        Plugins that rely on the desktop main menu’s previous identifier, `barWorkspace`, should use `barMainMenu` for the button ID and menu events. [Details](https://github.com/siyuan-note/siyuan/issues/21544)
+        Existing flashcards migrate automatically to the new format, preserving review progress and history. If you sync flashcards across devices, upgrade every device you use to review them to v3.9.0 or later before resuming reviews. [Migration details](https://github.com/siyuan-note/siyuan/issues/10471)
 
         ## Overview
 
-        This release adds manual ordering for sibling tags and sorting by most recent addition in the tag panel. Mobile image preview gestures and controls are improved, and asset files can now be shared from mobile.
+        Watch the release overview: [YouTube](https://youtu.be/krAJR5624xw)
 
-        The desktop Markdown editor supports relative document links, and database cell editors are better aligned. This release also adds a Vietnamese interface and a built-in Russian user guide, and introduces the official SiYuan connector for WorkBuddy.
+        ### Flashcards
 
-        Watch the release overview: [YouTube](https://youtu.be/aiTfeTa8Tlk)
+        A single source can generate several cards, each with its own review schedule. Create grouped cloze, forward, and reverse flashcards, and organize them with tags, color flags, and suspension. Cards that belong to several decks share one review schedule, and scheduling presets let you set different review limits. The statistics view shows review progress and upcoming reviews.
+
+        ### Encrypted notebooks
+
+        Enable encrypted notebooks in Settings - Authentication - Encrypted Notebook and set a master password. SiYuan stores and syncs the notebooks’ documents, assets, and database definitions in encrypted form. You can lock a notebook by closing it or set it to lock after inactivity. Keep your master password and key backup somewhere safe. Publishing and flashcards are unavailable in encrypted notebooks. [Encrypted notebooks](https://github.com/siyuan-note/siyuan/issues/18034)
+
+        ### AI and external integrations
+
+        SiYuan DeepSeek lets eligible users access DeepSeek in Agent and AI Edit without a separate DeepSeek API key. It is rolling out to selected users in the mainland China data center and bills by token usage. Official integrations are also available for ChatGPT and Codex, Google Antigravity, Doubao, and QwenWork.
+
+        ### Document history
+
+        Document history can show changes from the previous version.
 
         ## Changelogs
 
         Below are the detailed changes in this version.
 
+        ### Feature
+
+        * [Support grouped cloze flashcards](https://github.com/siyuan-note/siyuan/issues/7417)
+        * [Support suspending and resuming flashcards](https://github.com/siyuan-note/siyuan/issues/8832)
+        * [Support color flags for flashcards](https://github.com/siyuan-note/siyuan/issues/10233)
+        * [Support flashcard tags](https://github.com/siyuan-note/siyuan/issues/10453)
+        * [Support encrypted notebooks](https://github.com/siyuan-note/siyuan/issues/18034)
+
         ### Enhancement
 
-        * [Support manual sorting of sibling tags in the tag panel](https://github.com/siyuan-note/siyuan/issues/21508)
-        * [Support sorting the tag panel by most recent addition](https://github.com/siyuan-note/siyuan/issues/21509)
-        * [Improve sync reliability when putFile writes overlap snapshot indexing](https://github.com/siyuan-note/siyuan/issues/21510)
-        * [Support relative document links in the desktop Markdown editor](https://github.com/siyuan-note/siyuan/issues/21542)
-        * [Improve database cell editor alignment](https://github.com/siyuan-note/siyuan/issues/21546)
-        * [Support Vietnamese interface language](https://github.com/siyuan-note/siyuan/issues/21548)
-        * [Support in-process OCR in dynamically linked Linux builds](https://github.com/siyuan-note/siyuan/issues/21555)
-        * [Improve mobile image preview gestures and controls](https://github.com/siyuan-note/siyuan/issues/21557)
-        * [Add official SiYuan connector for WorkBuddy](https://github.com/siyuan-note/siyuan/issues/21574)
-        * [Support sharing asset files on mobile](https://github.com/siyuan-note/siyuan/issues/21590)
-        * [Support AI provenance in block attributes](https://github.com/siyuan-note/siyuan/issues/21630)
+        * [Add flashcard review statistics](https://github.com/siyuan-note/siyuan/issues/10438)
+        * [Support multiple flashcard scheduling presets](https://github.com/siyuan-note/siyuan/issues/10491)
+        * [Let a flashcard belong to multiple decks and share one review schedule](https://github.com/siyuan-note/siyuan/issues/11207)
+        * [Improve locating the current document during flashcard review](https://github.com/siyuan-note/siyuan/issues/19063)
+        * [Support configuring the default way to open flashcard reviews](https://github.com/siyuan-note/siyuan/issues/19189)
+        * [Support viewing and restoring flashcard source history](https://github.com/siyuan-note/siyuan/issues/19344)
+        * [Support finding and removing invalid flashcards in bulk](https://github.com/siyuan-note/siyuan/issues/19347)
+        * [Requeue cards that become due for relearning during a review session](https://github.com/siyuan-note/siyuan/issues/19353)
+        * [Skip empty paragraphs during quick flashcard creation](https://github.com/siyuan-note/siyuan/issues/19509)
+        * [Support outline navigation during flashcard review](https://github.com/siyuan-note/siyuan/issues/19640)
+        * [Support showing the top bar and native window controls in one row on HarmonyOS](https://github.com/siyuan-note/siyuan/issues/21665)
+        * [Add an official SiYuan plugin for Doubao](https://github.com/siyuan-note/siyuan/issues/21666)
+        * [Add an official SiYuan plugin for ChatGPT and Codex](https://github.com/siyuan-note/siyuan/issues/21695)
+        * [Show changes from the previous version in document history](https://github.com/siyuan-note/siyuan/issues/21710)
+        * [Add an official SiYuan connector for QwenWork](https://github.com/siyuan-note/siyuan/issues/21756)
+        * [Add an official SiYuan plugin for Google Antigravity](https://github.com/siyuan-note/siyuan/issues/21762)
+        * [Improve case-insensitive Unicode matching in the document picker](https://github.com/siyuan-note/siyuan/issues/21880)
+        * [Support Zig syntax highlighting in code blocks](https://github.com/siyuan-note/siyuan/issues/21938)
+        * [Add SiYuan DeepSeek as a built-in AI provider in a limited rollout](https://github.com/siyuan-note/siyuan/issues/21955)
 
         ### Bugfix
 
-        * [SiYuan may exit during startup on iOS](https://github.com/siyuan-note/siyuan/issues/21556)
-
-        ### Document
-
-        * [Add a built-in Russian user guide](https://github.com/siyuan-note/siyuan/pull/21585)
+        * [Replacing a selected inline formula can stall IME input](https://github.com/siyuan-note/siyuan/issues/21662)
+        * [Redundant recovery writes can slow down document editing](https://github.com/siyuan-note/siyuan/issues/21671)
+        * [S3 and WebDAV sync uploads can overwrite existing objects when overwriting is disabled](https://github.com/siyuan-note/siyuan/issues/21700)
+        * [Opening an external link without a compatible app can crash SiYuan on Android](https://github.com/siyuan-note/siyuan/issues/21708)
+        * [Default plugin shortcuts do not work after startup](https://github.com/siyuan-note/siyuan/issues/21711)
+        * [Dragging to fill a database primary-key column cannot be undone](https://github.com/siyuan-note/siyuan/issues/21720)
+        * [Daily notes cannot be created from templates on iOS](https://github.com/siyuan-note/siyuan/issues/21805)
+        * [Stale cloud snapshots can cause synced assets to go missing](https://github.com/siyuan-note/siyuan/issues/21827)
+        * [Full manual sync does not show file changes before confirmation](https://github.com/siyuan-note/siyuan/issues/21885)
+        * [Undo and Redo in the macOS Edit menu do not work](https://github.com/siyuan-note/siyuan/issues/21932)
+        * [Locking editing immediately after changing a document title can prevent saving and closing the document](https://github.com/siyuan-note/siyuan/issues/21956)
+        * [A truncated context summary can interrupt an Agent turn](https://github.com/siyuan-note/siyuan/issues/21964)
+        * [Sync conflict copies of top-level notebook documents are hidden from the document tree](https://github.com/siyuan-note/siyuan/issues/21974)
 
         ### Refactor
 
-        * [Upgrade to Electron v44.11.5](https://github.com/siyuan-note/siyuan/issues/21607)
+        * [Refactor flashcard storage, scheduling, and migration](https://github.com/siyuan-note/siyuan/issues/10471)
 
         ### Development
 
-        * [Improve naming consistency for the desktop main menu](https://github.com/siyuan-note/siyuan/issues/21544)
+        * [Support reviewing multiple selected decks together via `openTab`](https://github.com/siyuan-note/siyuan/issues/19249)
+        * [Support plugin-defined flashcard review order](https://github.com/siyuan-note/siyuan/issues/19365)
+        * [Support AnkiConnect-compatible flashcard APIs](https://github.com/siyuan-note/siyuan/issues/20008)
 
         ## Download
 
         * [B3log](https://b3log.org/siyuan/en/download.html)
         * [GitHub](https://github.com/siyuan-note/siyuan/releases)
-packaged_at: 2026-11-24T22:46:30.201162362Z
+packaged_at: 2026-12-12T15:04:41.892998387Z
 reviews:
     - id: 23419
       source:
