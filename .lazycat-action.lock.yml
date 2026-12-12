@@ -6,7 +6,7 @@ source:
     revision: b490d02338e40b2e3b48f92120b0db8f63d99c82
     tag: v3.9.0
 fingerprint: sha256:664070ab3ff844e258d8927f27118274668504ced0f5836cbfb5fc3765083b64
-status: packaged
+status: submitted
 images:
     - id: siyuan
       source_ref: docker.io/b3log/siyuan:v3.9.0@sha256:75ceadd557aed9a3c05231618436894a9e9d50d4493ccf49516e43ca9ed37a1d
@@ -150,3 +150,17 @@ reviews:
       created_at: 2026-11-24T22:46:51.673Z
       submitted_at: 2026-11-24T22:46:51.804919865Z
       checked_at: 2026-11-25T21:57:52.82727709Z
+    - id: 25267
+      source:
+        kind: git
+        version: 3.9.0
+        ref: refs/tags/v3.9.0
+        revision: b490d02338e40b2e3b48f92120b0db8f63d99c82
+        tag: v3.9.0
+      fingerprint: sha256:664070ab3ff844e258d8927f27118274668504ced0f5836cbfb5fc3765083b64
+      application_version: 3.9.0
+      lpk_sha256: 2af3ef33cf2e23a50d7e90dd731cec9e5cac52978c27dccaa6500e50c19b6cd0
+      status: waiting
+      created_at: 2026-12-12T15:05:00.155Z
+      submitted_at: 2026-12-12T15:05:00.278603789Z
+      checked_at: 2026-12-12T15:05:00.27860415Z
