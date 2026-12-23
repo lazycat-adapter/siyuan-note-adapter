@@ -17,6 +17,7 @@ on:
   schedule:
     # 每天北京时间 08:37 检查。
     - cron: '37 0 * * *'
+    - cron: '37 12 * * *'
   workflow_dispatch:
     inputs:
       dry-run:
@@ -28,6 +29,10 @@ on:
         type: string
       retry-rejected:
         description: 修复后重试曾被拒绝的源版本，需同时取消仅检查。
+        type: boolean
+        default: false
+      force-rebuild:
+        description: Rebuild the current source after adapter packaging changes.
         type: boolean
         default: false
 permissions:
@@ -69,4 +74,5 @@ jobs:
       enable-qemu: false
       dry-run: ${{ github.event_name == 'push' || inputs.dry-run || false }}
       retry-rejected: ${{ github.event_name == 'workflow_dispatch' && inputs.retry-rejected || false }}
+      force-rebuild: ${{ github.event_name == 'workflow_dispatch' && inputs.force-rebuild || false }}
     secrets: inherit
