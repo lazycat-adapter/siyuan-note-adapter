@@ -7,8 +7,8 @@ application:
 services:
   siyuan:
     # Published baseline. lazycat-action replaces this image before building an update.
-    # upstream: docker.io/b3log/siyuan:v3.9.0@sha256:75ceadd557aed9a3c05231618436894a9e9d50d4493ccf49516e43ca9ed37a1d
-    image: registry.lazycat.cloud/peter/b3log/siyuan:094184b8acb0954f
+    # upstream: docker.io/b3log/siyuan:v3.9.1@sha256:f2950422a4ce73828ca7182d5d2793e3c600af182d417440e37bf52b982a93e8
+    image: registry.lazycat.cloud/peter/b3log/siyuan:1d0023820a328925
     command: serve --workspace=/siyuan/workspace/ --port=6806
     binds:
       - /lzcapp/var/:/siyuan/workspace
